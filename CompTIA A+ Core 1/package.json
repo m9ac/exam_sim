@@ -1,0 +1,25 @@
+{
+  "name": "comptia-aplus-quiz",
+  "version": "1.0.0",
+  "description": "CompTIA A+ Core 1 Practice Quiz Application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "comptia",
+    "a+",
+    "quiz",
+    "certification"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "compression": "^1.8.1",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

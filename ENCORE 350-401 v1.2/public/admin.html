@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENCORE 350-401 v1.2 Question Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --admin-bg: #f8f9fa;
+            --admin-surface: #ffffff;
+            --admin-surface-alt: #f1f3f5;
+            --admin-border: #dee2e6;
+            --admin-text: #212529;
+            --admin-accent: #0d6efd;
+            --admin-accent-contrast: #ffffff;
+        }
+        body {
+            min-height: 100vh;
+            background: var(--admin-bg);
+            color: var(--admin-text);
+        }
+        .navbar,
+        .card,
+        .list-group-item {
+            background-color: var(--admin-surface);
+            border-color: var(--admin-border);
+        }
+        .navbar-shell {
+            padding-left: 120px;
+            padding-right: 120px;
+            width: 100%;
+        }
+        @media (max-width: 991.98px) {
+            .navbar-shell {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+        }
+        .card-header,
+        .table thead {
+            background-color: var(--admin-surface-alt) !important;
+        }
+        .table {
+            color: var(--admin-text);
+        }
+        .table thead.table-light {
+            background-color: var(--admin-surface-alt) !important;
+            color: var(--admin-text);
+        }
+        .table thead.table-light th {
+            border-color: rgba(0, 0, 0, 0.05);
+        }
+        [data-bs-theme="dark"] .table thead.table-light {
+            background-color: #2f3137 !important;
+            color: #f5f5f5;
+        }
+        [data-bs-theme="dark"] .table thead.table-light th {
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+        .table .btn {
+            white-space: nowrap;
+        }
+        .btn-primary,
+        .btn-outline-primary:hover {
+            background-color: var(--admin-accent);
+            border-color: var(--admin-accent);
+            color: var(--admin-accent-contrast);
+        }
+        .btn-outline-primary {
+            color: var(--admin-accent);
+            border-color: var(--admin-accent);
+        }
+        .option-row .form-check-label,
+        .text-muted {
+            color: var(--admin-text);
+            opacity: 0.7;
+        }
+        .question-col {
+            min-width: 320px;
+        }
+        .admin-layout {
+            --pane-left-width: 45%;
+            display: flex;
+            gap: 1.5rem;
+            align-items: stretch;
+        }
+        .pane {
+            min-height: 100%;
+        }
+        .pane-left {
+            flex: 0 0 var(--pane-left-width);
+            min-width: 320px;
+        }
+        .pane-right {
+            flex: 1 1 auto;
+            min-width: 320px;
+        }
+        .drag-handle {
+            width: 18px;
+            align-self: stretch;
+            border-radius: 999px;
+            background: var(--admin-border);
+            cursor: col-resize;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            transition: background-color 0.2s ease;
+        }
+        .drag-handle::before,
+        .drag-handle::after {
+            content: '';
+            width: 4px;
+            height: 40%;
+            border-radius: 3px;
+            background: color-mix(in srgb, var(--admin-text) 50%, transparent);
+            position: absolute;
+        }
+        .drag-handle::before {
+            transform: translateX(-4px);
+        }
+        .drag-handle::after {
+            transform: translateX(4px);
+        }
+        .drag-handle:hover,
+        body.is-resizing .drag-handle {
+            background: var(--admin-accent);
+        }
+        body.is-resizing .drag-handle::before,
+        body.is-resizing .drag-handle::after,
+        .drag-handle:hover::before,
+        .drag-handle:hover::after {
+            background: #fff;
+        }
+        body.is-resizing {
+            cursor: col-resize;
+            user-select: none;
+        }
+        @media (max-width: 991.98px) {
+            .admin-layout {
+                flex-direction: column;
+            }
+            .pane-left,
+            .pane-right {
+                flex: 1 1 auto;
+                width: 100%;
+            }
+            .drag-handle {
+                display: none;
+            }
+        }
+        .icon-button {
+            border: none;
+            background: transparent;
+            color: var(--admin-text);
+            font-size: 2rem;
+            line-height: 1;
+            padding: 0.15rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .icon-button i {
+            font-size: 1em;
+            line-height: 1;
+        }
+        .icon-button:focus-visible {
+            outline: 2px solid var(--admin-accent);
+            outline-offset: 2px;
+        }
+        .icon-button:hover {
+            color: var(--admin-accent);
+        }
+        .toolbar {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .option-row:last-child {
+            margin-bottom: 0;
+        }
+        .option-row .form-control {
+            font-size: 0.95rem;
+        }
+        .option-row .btn {
+            min-width: 110px;
+        }
+        .option-row .option-index {
+            background-color: rgba(0, 0, 0, 0.08) !important;
+            color: var(--admin-text) !important;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+        }
+        [data-bs-theme="dark"] .option-row .option-index {
+            background-color: rgba(255, 255, 255, 0.22) !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg border-bottom bg-body">
+        <div class="navbar-shell d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-3">
+                <span class="navbar-brand fw-semibold mb-0">ENCORE 350-401 v1.2 Question Admin</span>
+            </div>
+            <div class="toolbar ms-auto">
+                <a href="/" class="icon-button" id="previewLink" aria-label="Preview quiz">
+                    <i class="bi bi-eye"></i>
+                </a>
+                <button type="button" class="icon-button" id="themeToggleBtn" aria-label="Toggle color mode">
+                    <i class="bi bi-cloud-lightning"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4">
+        <div id="alertPlaceholder"></div>
+
+        <div id="adminLayout" class="admin-layout">
+            <section class="pane pane-left" id="questionPane">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-0">Question Bank</h5>
+                            <small class="text-muted" id="questionCount">Loading...</small>
+                        </div>
+                        <button class="btn btn-sm btn-outline-secondary" id="refreshQuestions">
+                            Refresh
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label for="questionSearch" class="form-label">Search</label>
+                            <input type="search" id="questionSearch" class="form-control" placeholder="Search by question text or category">
+                        </div>
+                        <div class="table-responsive" style="max-height: 65vh; overflow-y: auto;">
+                            <table class="table table-sm align-middle">
+                                <thead class="table-light position-sticky top-0">
+                                    <tr>
+                                        <th scope="col" style="width: 70px;">ID</th>
+                                        <th scope="col" class="question-col">Question</th>
+                                        <th scope="col" style="width: 120px;">Category</th>
+                                        <th scope="col" style="width: 80px;">Type</th>
+                                        <th scope="col" style="width: 70px;"></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="questionsTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div id="paneResizeHandle" class="drag-handle" role="separator" aria-label="Resize panes" aria-orientation="vertical" tabindex="0"></div>
+
+            <section class="pane pane-right">
+                <div class="card shadow-sm">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-0" id="formTitle">Create Question</h5>
+                            <small class="text-muted" id="formSubtitle">Fill out the form and click Save Question.</small>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-secondary btn-sm" id="newQuestionBtn">New Question</button>
+                            <button class="btn btn-outline-danger btn-sm" id="deleteQuestionBtn" disabled>Delete</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <form id="questionForm" novalidate>
+                            <input type="hidden" id="questionId">
+
+                            <div class="mb-3">
+                                <label for="questionText" class="form-label">Question Text</label>
+                                <textarea id="questionText" class="form-control" rows="3" required></textarea>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label for="questionNumberInput" class="form-label">Question Number</label>
+                                    <input type="number" min="1" class="form-control" id="questionNumberInput" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="questionCategory" class="form-label">Category</label>
+                                    <select id="questionCategory" class="form-select" required></select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="questionType" class="form-label">Question Type</label>
+                                    <select id="questionType" class="form-select" required>
+                                        <option value="single">Single Answer</option>
+                                        <option value="multiple">Multiple Answer</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mt-4">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <label class="form-label mb-0">Options &amp; Answers</label>
+                                    <button type="button" class="btn btn-sm btn-outline-primary" id="addOptionBtn">Add option</button>
+                                </div>
+                                <div id="optionsList"></div>
+                            </div>
+
+                            <div class="mt-4 d-flex justify-content-end">
+                                <button type="submit" class="btn btn-primary" id="saveQuestionBtn">Save Question</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="admin.js" type="module"></script>
+</body>
+</html>

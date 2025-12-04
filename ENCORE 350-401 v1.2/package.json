@@ -1,0 +1,27 @@
+{
+  "name": "cisco-encor-quiz",
+  "version": "1.0.0",
+  "description": "Cisco ENCOR 350-401 v1.2 Practice Quiz Application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "cisco",
+    "encor",
+    "350-401",
+    "quiz",
+    "certification",
+    "ccnp"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "compression": "^1.8.1",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

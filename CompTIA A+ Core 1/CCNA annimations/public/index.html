@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCNA Practice Quiz</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Oxygen:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="https://academy.networkchuck.com/" target="_blank">
+                <img src="https://firebasestorage.googleapis.com/v0/b/networkchuck-academy-prod.firebasestorage.app/o/Academy.png?alt=media&token=1721256c-829a-4142-88c4-7d4d7343c7fb" alt="Logo" height="50" class="me-2">
+                <span class="fw-bold">NETWORKCHUCK ACADEMY</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="d-none d-lg-flex">
+                <ul class="navbar-nav flex-row">
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://academy.networkchuck.com/courses" target="_blank">COURSES</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://academy.networkchuck.com/about" target="_blank">ABOUT</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold" href="https://academy.networkchuck.com/course/cisco-ccna" target="_blank">Cisco CCNA 2025</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn d-lg-none" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenuOverlay" class="mobile-menu-overlay">
+        <button class="mobile-menu-close" onclick="toggleMobileMenu()" aria-label="Close menu">×</button>
+        <nav class="mobile-menu-content">
+            <a href="https://academy.networkchuck.com/courses" target="_blank" onclick="toggleMobileMenu()">COURSES</a>
+            <a href="https://academy.networkchuck.com/about" target="_blank" onclick="toggleMobileMenu()">ABOUT</a>
+            <a href="https://academy.networkchuck.com/course/cisco-ccna" target="_blank" onclick="toggleMobileMenu()">Cisco CCNA 2025</a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container my-5 main-content">
+        <!-- Welcome Screen -->
+        <div id="welcomeScreen">
+            <div class="card shadow-lg border-0 mx-auto" style="max-width: 700px;">
+                <div class="card-body p-5">
+                    <h1 class="display-4 mb-4 text-center">CCNA Practice Quiz</h1>
+                    <div class="p-4 mb-4 text-start" style="background-color: #F2F2F2; border-radius: 10px;">
+                        <p class="lead mb-3"><strong>Test your networking knowledge with challenging questions:</strong></p>
+                        <p class="mb-0">A Mix of Single and Multiple Answer Questions, Covers Subnetting, Routing, Switching, Security & More, Instant Scoring at the End.</p>
+                    </div>
+
+                    <div class="mt-4 text-start">
+                        <label for="questionCount" class="form-label fw-bold">Select Number of Questions:</label>
+                        <select id="questionCount" class="form-select form-select-lg" style="width: fit-content; min-width: 320px;">
+                            <option value="5">5 Questions (Quick Quiz)</option>
+                            <option value="10">10 Questions</option>
+                            <option value="15">15 Questions</option>
+                            <option value="25">25 Questions</option>
+                            <option value="50">50 Questions</option>
+                            <option value="75">75 Questions</option>
+                            <option value="100" selected>100 Questions (Full CCNA Practice)</option>
+                        </select>
+                    </div>
+
+                    <div class="mt-4 text-start">
+                        <label class="form-label fw-bold">Select Exam Topics:</label>
+                        <div id="topicSelection" class="text-start" style="min-height: 300px; border: 2px dashed #F2F2F2; padding: 15px; border-radius: 10px;">
+                            <p style="color: #BF6233;">Loading topics...</p>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <div class="mb-3">
+                            <button class="btn btn-sm btn-outline-secondary me-2" onclick="selectAllTopics()">Select All</button>
+                            <button class="btn btn-sm btn-outline-secondary" onclick="deselectAllTopics()">Deselect All</button>
+                        </div>
+                        <button class="btn btn-primary btn-lg px-5 mb-3" onclick="startQuiz()">Start Quiz</button>
+                        <div>
+                            <button class="btn btn-outline-primary btn-lg px-4" onclick="randomizeAndStartQuiz()">
+                                🎲 Random Quiz
+                            </button>
+                            <p class="text-muted small mt-2 mb-0">Click Random Quiz to instantly start with random settings!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizScreen" style="display: none;">
+            <!-- Timer and Progress -->
+            <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="text-muted">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">25</span></span>
+                    <span id="timerDisplay" class="fw-bold" style="font-size: 1.2rem;">Time: 00:00</span>
+                    <span class="text-muted">Progress: <span id="progressPercent">0</span>%</span>
+                </div>
+                <div class="progress" style="height: 10px;">
+                    <div id="progressBar" class="progress-bar" role="progressbar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-4">
+                    <div class="mb-4">
+                        <span id="questionType" class="badge bg-secondary mb-3"></span>
+                        <h3 id="questionText" class="mb-4"></h3>
+                    </div>
+
+                    <div id="optionsContainer" class="mb-4">
+                        <!-- Options will be inserted here -->
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <button id="prevBtn" class="btn btn-outline-secondary" onclick="previousQuestion()" disabled>
+                            Previous
+                        </button>
+                        <button id="nextBtn" class="btn btn-primary" onclick="nextQuestion()">
+                            Next
+                        </button>
+                        <button id="submitBtn" class="btn btn-success" onclick="submitQuiz()" style="display: none;">
+                            Submit Quiz
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Navigation -->
+            <div class="card shadow-sm border-0 mt-4">
+                <div class="card-body">
+                    <h6 class="card-title mb-3">Question Navigator</h6>
+                    <div id="questionNavigator" class="d-flex flex-wrap gap-2">
+                        <!-- Question numbers will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" style="display: none;">
+            <div class="card shadow-lg border-0 mx-auto" style="max-width: 700px;">
+                <div class="card-body p-5 text-center">
+                    <h1 class="display-3 mb-4">Quiz Complete!</h1>
+
+                    <div class="results-score mb-4">
+                        <div class="score-circle mx-auto mb-4">
+                            <span id="scorePercent" class="display-1">0%</span>
+                        </div>
+                        <h2 id="gradeDisplay" class="mb-3"></h2>
+                        <h3>Your Score: <span id="scoreText">0/25</span></h3>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-md-4">
+                            <div class="stat-box">
+                                <h2 class="text-success" id="correctCount">0</h2>
+                                <p class="text-muted">Correct</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="stat-box">
+                                <h2 class="text-danger" id="incorrectCount">0</h2>
+                                <p class="text-muted">Incorrect</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="stat-box">
+                                <h2 class="text-warning" id="unansweredCount">0</h2>
+                                <p class="text-muted">Unanswered</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="performanceMessage" class="alert mt-4" role="alert">
+                        <!-- Performance message will be inserted here -->
+                    </div>
+
+                    <!-- Topic Performance Breakdown -->
+                    <div id="topicBreakdown" class="mt-4">
+                        <h5 class="mb-3">Performance by Topic</h5>
+                        <div id="topicBreakdownContent">
+                            <!-- Topic breakdown will be inserted here -->
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-lg mt-4 px-5" onclick="restartQuiz()">Try Again</button>
+                </div>
+            </div>
+
+            <!-- Detailed Results -->
+            <div class="card shadow-lg border-0 mt-4">
+                <div class="card-body p-4">
+                    <h4 class="mb-4">Detailed Results</h4>
+                    <div id="detailedResults">
+                        <!-- Detailed results will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer mt-auto py-4">
+        <div class="container text-center">
+            <span class="text-muted">Copyright &copy; <span id="currentYear"></span></span>
+        </div>
+    </footer>
+
+    <script>
+        // Set current year dynamically
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            const overlay = document.getElementById('mobileMenuOverlay');
+            overlay.classList.toggle('active');
+
+            // Prevent body scroll when menu is open
+            if (overlay.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        }
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Questions Data -->
+    <script src="questions.js"></script>
+
+    <!-- Quiz Logic -->
+    <script src="quiz.js"></script>
+</body>
+</html>
